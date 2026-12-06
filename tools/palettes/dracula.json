@@ -1,0 +1,49 @@
+{
+  "name": "Dracula",
+  "prefix": "dracula",
+  "source": "https://github.com/dracula/dracula-theme (VS Code ext dracula.json / dracula-soft.json) + draculatheme.com spec",
+  "variants": {
+    "main": {
+      "label": "Dracula",
+      "dark": true,
+      "roles": {
+        "base": "#282A36",
+        "surface": "#21222C",
+        "overlay": "#191A21",
+        "muted": "#6272A4",
+        "subtle": "#F8F8F2",
+        "text": "#F8F8F2",
+        "love": "#FF5555",
+        "gold": "#F1FA8C",
+        "rose": "#50FA7B",
+        "pine": "#FF79C6",
+        "foam": "#8BE9FD",
+        "iris": "#BD93F9",
+        "highlightLow": "#363848",
+        "highlightMed": "#44475A",
+        "highlightHigh": "#535C7F"
+      }
+    },
+    "soft": {
+      "label": "Dracula Soft",
+      "dark": true,
+      "roles": {
+        "base": "#282A36",
+        "surface": "#262626",
+        "overlay": "#191A21",
+        "muted": "#7B7F8B",
+        "subtle": "#F6F6F4",
+        "text": "#F6F6F4",
+        "love": "#EE6666",
+        "gold": "#E7EE98",
+        "rose": "#62E884",
+        "pine": "#F286C4",
+        "foam": "#97E1F1",
+        "iris": "#BF9EEE",
+        "highlightLow": "#27282E",
+        "highlightMed": "#44475A",
+        "highlightHigh": "#535C7F"
+      }
+    }
+  }
+}

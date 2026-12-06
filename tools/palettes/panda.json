@@ -1,0 +1,28 @@
+{
+  "name": "Panda",
+  "prefix": "panda",
+  "source": "https://github.com/tinkertrain/panda-vscode (dist/Panda.json, official)",
+  "variants": {
+    "main": {
+      "label": "Panda",
+      "dark": true,
+      "roles": {
+        "base": "#292A2B",
+        "surface": "#242526",
+        "overlay": "#222223",
+        "muted": "#676B79",
+        "subtle": "#BBBBBB",
+        "text": "#E6E6E6",
+        "love": "#FF2C6D",
+        "gold": "#19F9D8",
+        "rose": "#6FC1FF",
+        "pine": "#FF75B5",
+        "foam": "#FF2C6D",
+        "iris": "#FFB86C",
+        "highlightLow": "#31353A",
+        "highlightMed": "#5E4E3B",
+        "highlightHigh": "#745C42"
+      }
+    }
+  }
+}

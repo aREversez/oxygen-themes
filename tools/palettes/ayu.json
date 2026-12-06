@@ -1,0 +1,70 @@
+{
+  "name": "Ayu",
+  "prefix": "ayu",
+  "source": "https://github.com/ayu-theme/ayu-colors (themes/*.yaml, resolved via official parser)",
+  "variants": {
+    "main": {
+      "label": "Ayu Dark",
+      "dark": true,
+      "roles": {
+        "base": "#10141C",
+        "surface": "#0D1017",
+        "overlay": "#141821",
+        "muted": "#5A6673",
+        "subtle": "#5A6378",
+        "text": "#BFBDB6",
+        "love": "#D95757",
+        "gold": "#AAD94C",
+        "rose": "#FFB454",
+        "pine": "#FF8F40",
+        "foam": "#39BAE6",
+        "iris": "#D2A6FF",
+        "highlightLow": "#161A24",
+        "highlightMed": "#193155",
+        "highlightHigh": "#212C3E"
+      }
+    },
+    "mirage": {
+      "label": "Ayu Mirage",
+      "dark": true,
+      "roles": {
+        "base": "#242936",
+        "surface": "#1F2430",
+        "overlay": "#282E3B",
+        "muted": "#6E7C8F",
+        "subtle": "#707A8C",
+        "text": "#CCCAC2",
+        "love": "#FF6666",
+        "gold": "#D5FF80",
+        "rose": "#FFCD66",
+        "pine": "#FFA659",
+        "foam": "#5CCFE6",
+        "iris": "#DFBFFF",
+        "highlightLow": "#1A1F29",
+        "highlightMed": "#2B4668",
+        "highlightHigh": "#283850"
+      }
+    },
+    "light": {
+      "label": "Ayu Light",
+      "dark": false,
+      "roles": {
+        "base": "#FCFCFC",
+        "surface": "#F8F9FA",
+        "overlay": "#EBEEF0",
+        "muted": "#ADAEB1",
+        "subtle": "#828E9F",
+        "text": "#5C6166",
+        "love": "#E65050",
+        "gold": "#86B300",
+        "rose": "#EBA400",
+        "pine": "#FA8532",
+        "foam": "#55B4D4",
+        "iris": "#A37ACC",
+        "highlightLow": "#E3E5E9",
+        "highlightMed": "#D7E4F6",
+        "highlightHigh": "#BED4F2"
+      }
+    }
+  }
+}

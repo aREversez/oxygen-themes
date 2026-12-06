@@ -1,11 +1,17 @@
 # Oxygen XML Editor 主题移植标准化流程
 
-> 可复用的生产模板。已完成移植（共 16 个变体）：
+> 可复用的生产模板。已完成移植（共 23 个变体）：
 > - Rosé Pine：main / moon / dawn
 > - Catppuccin：mocha（主变体）/ macchiato / frappe / latte
 > - Everforest：dark（主变体）/ light
 > - Gruvbox：dark（主变体）/ light
 > - Nord：nord（单暗色变体）
+> - Panda：panda（单暗色变体）
+> - Atom One Dark：atom-one-dark（单暗色变体）
+> - Ayu：dark（主变体）/ mirage / light
+> - Flexoki：dark（主变体）/ light
+> - Solarized：dark（主变体）/ light
+> - Dracula：main / soft
 >
 > 移植新主题时，按本流程执行，**只需新增一个调色板 JSON 文件**，其余全部复用。
 
@@ -18,29 +24,37 @@
 | Everforest | sainnhe/everforest | `palette.md`（语义注释齐全） |
 | Gruvbox | morhetz/gruvbox | `colors/gruvbox.vim` 头部 `s:gb` 调色板 |
 | Nord | nordtheme/nord | `src/nord.css`（develop 分支，`--nord0..15`） |
+| Panda | tinkertrain/panda-vscode | VS Code 扩展 `dist/Panda.json`（workbench + tokenColors 实测） |
+| Atom One Dark | atom/one-dark-syntax + akamud.vscode-theme-onedark | 扩展 `themes/OneDark.json`（色值与 atom 官方 one-dark 一致） |
+| Ayu | ayu-theme/ayu-colors | `themes/{dark,mirage,light}.yaml`（l1..l5 亮度步进为 OKLCH 生成，需用仓库自带解析器/构建脚本解析，alpha 记法按语义在对应背景上合成实色） |
+| Flexoki | kepano/flexoki | README 标准/扩展调色板表（black #100F0F、paper #FFFCF0、暗色 400 系、亮色 600 系） |
+| Solarized | altercation/solarized | `vim-colors-solarized/colors/solarized.vim`（s:base03..base3 + 8 色彩板） |
+| Dracula | dracula/dracula-theme | VS Code 扩展 `theme/dracula.json`、`theme/dracula-soft.json` + draculatheme.com spec |
 
 ## 角色 → 各主题语义对照（v1 实际采用）
 
-| 角色 | Rosé Pine | Catppuccin | Everforest | Gruvbox | Nord |
-|---|---|---|---|---|---|
-| base | base | base | bg0 | dark0/light0 | nord0 |
-| surface | surface | surface0 | bg1 | dark1/light1 | nord1 |
-| overlay | overlay | surface1 | bg2 | dark2/light2 | nord2 |
-| muted（注释） | muted | overlay0 | grey0 | gray | nord3 |
-| subtle（次级文本） | subtle | subtext0 | grey1 | light4/dark4 | nord4 |
-| text | text | text | fg | light1/dark1 | nord4 |
-| love（错误） | love | red | red | neutral_red | nord11 |
-| gold（字符串/警告） | gold | yellow | yellow | neutral_yellow | nord13 |
-| rose（函数） | rose | peach | green | neutral_orange | nord8 |
-| pine（关键字） | pine | mauve | red | neutral_blue | nord9 |
-| foam（标签/类型） | foam | sky | orange | neutral_aqua | nord7 |
-| iris（属性/数字） | iris | lavender | purple | neutral_purple | nord15 |
-| highlightLow | highlightLow | surface0 | bg_dim | dark1/light1 | nord1 |
-| highlightMed（选区） | highlightMed | surface2 | bg_visual | dark2/light2 | nord2 |
-| highlightHigh | highlightHigh | overlay0 | bg3 | dark3/light3 | nord3 |
+| 角色 | Rosé Pine | Catppuccin | Everforest | Gruvbox | Nord | Panda | One Dark | Ayu(dark) | Flexoki(dark) | Solarized(dark) | Dracula |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| base | base | base | bg0 | dark0/light0 | nord0 | #292A2B 编辑区 | #282C34 编辑区 | editor.bg=surface.lift | black | base03 | background |
+| surface | surface | surface0 | bg1 | dark1/light1 | nord1 | #242526 侧栏 | #21252B 侧栏 | ui.bg=surface.base | base-950 | base02 | #21222C 侧栏 |
+| overlay | overlay | surface1 | bg2 | dark2/light2 | nord2 | #222223 状态栏 | #181A1F 边框 | ui.panel.bg | base-900 | base02 与 base03 的 50% 混合 | #191A21 状态栏 |
+| muted（注释） | muted | overlay0 | grey0 | gray | nord3 | #676B79 comment | #5C6370 comment | comment | base-500 | base01 | comment #6272A4 |
+| subtle（次级文本） | subtle | subtext0 | grey1 | light4/dark4 | nord4 | #BBBBBB 变量参数 | #636D83 行号 | ui.fg@0.42 合成 | base-300 | base0 | foreground |
+| text | text | text | fg | light1/dark1 | nord4 | #E6E6E6 | #ABB2BF | editor.fg@0.74 合成 | base-200 | base1 | foreground #F8F8F2 |
+| love（错误） | love | red | red | neutral_red | nord11 | #FF2C6D tag/error | #E06C75 red | common.error #D95757 | red-400 | red | red #FF5555 |
+| gold（字符串/警告） | gold | yellow | yellow | neutral_yellow | nord13 | #19F9D8 string | #98C379 string(green) | string(green) | green-400 | cyan(String/Constant) | yellow #F1FA8C |
+| rose（函数） | rose | peach | green | neutral_orange | nord8 | #6FC1FF function | #61AFEF function | func(yellow) | magenta-400 | blue(Function/Identifier) | green #50FA7B |
+| pine（关键字） | pine | mauve | red | neutral_blue | nord9 | #FF75B5 keyword | #C678DD keyword(purple) | keyword(orange) | blue-400 | green(Statement 原设计) | pink #FF79C6 |
+| foam（标签/类型） | foam | sky | orange | neutral_aqua | nord7 | #FF2C6D tag | #56B6C2 support.type(cyan) | tag(indigo) | cyan-400 | yellow(Type) | cyan #8BE9FD |
+| iris（属性/数字） | iris | lavender | purple | neutral_purple | nord15 | #FFB86C storage/constant | #D19A66 constant(orange) | constant(purple) | orange-400 | orange(Special/PreProc) | purple #BD93F9 |
+| highlightLow | highlightLow | surface0 | bg_dim | dark1/light1 | nord1 | #31353A lineHighlight | #99BBFF@0.04 合成 | editor.line | base-850 | base02@0.30 混合 | selection 50% 混合 |
+| highlightMed（选区） | highlightMed | surface2 | bg_visual | dark2/light2 | nord2 | #FFB86C@0.25 选区合成 | #3E4451 selection | selection.active@0.25 合成 | base-800 | base02(CursorLine 官方) | selection #44475A |
+| highlightHigh | highlightHigh | overlay0 | bg3 | dark3/light3 | nord3 | #FFB86C@0.35 合成 | #4B5263 one-dark-ui 边框 | selection.active@0.13 合成 | base-700 | base01/base02 50% 混合 | #44475A 与 comment 50% 混合 |
 
 > 说明：Everforest 关键字沿用官方 red 语义（与 love 同色）；Nord 无独立 subtext 灰阶，
-> subtle 与 text 同为 nord4。其余映射尽量贴合各主题官方语法高亮语义。
+> subtle 与 text 同为 nord4；Panda 的 tag 与 error 同用官方红 #FF2C6D；Dracula 无次级灰阶，
+> subtle 与 text 同为 foreground；Ayu/Flexoki/Solarized 的混合色均为官方色按官方 alpha/半透明
+> 用法在对应背景上的精确实色合成。其余映射尽量贴合各主题官方语法高亮语义。
 
 ## 目录结构约定
 

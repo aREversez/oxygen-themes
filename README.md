@@ -3,7 +3,7 @@
 为 **Oxygen XML Editor** 定制的配色主题集：把主流编辑器主题的官方调色板移植到 Oxygen，
 覆盖语法高亮（25 种文档类型）、编辑器/侧边栏/状态栏 UI、Author 可视化视图、校验与 Diff 等全部配色键。
 
-支持 5 套主题、共 12 个变体：
+支持 11 套主题、共 23 个变体：
 
 | 主题 | 变体 | 模式 |
 |---|---|---|
@@ -12,9 +12,17 @@
 | Everforest | `everforest`（dark）/ `everforest-light` | 暗 / 亮 |
 | Gruvbox | `gruvbox`（dark）/ `gruvbox-light` | 暗 / 亮 |
 | Nord | `nord` | 暗 |
+| Panda | `panda` | 暗 |
+| Atom One Dark | `atom-one-dark` | 暗 |
+| Ayu | `ayu`（dark）/ `ayu-mirage` / `ayu-light` | 暗 / 暗 / 亮 |
+| Flexoki | `flexoki`（dark）/ `flexoki-light` | 暗 / 亮 |
+| Solarized | `solarized`（dark）/ `solarized-light` | 暗 / 亮 |
+| Dracula | `dracula` / `dracula-soft` | 暗 / 暗 |
 
 所有色值取自各主题官方调色板（Rose Pine palette、Catppuccin palette.json、sainnhe/everforest、
-morhetz/gruvbox、nordtheme/nord），并按统一的语义角色映射到 Oxygen。
+morhetz/gruvbox、nordtheme/nord、tinkertrain/panda-vscode、atom/one-dark-syntax、
+ayu-theme/ayu-colors、kepano/flexoki、altercation/solarized、dracula/dracula-theme），
+并按统一的语义角色映射到 Oxygen。来源明细见 [docs/porting-guide.md](docs/porting-guide.md)。
 
 ## 环境要求
 
@@ -40,7 +48,7 @@ morhetz/gruvbox、nordtheme/nord），并按统一的语义角色映射到 Oxyge
 ## 目录结构
 
 ```
-themes/                 生成产物：12 个可直接导入的 Oxygen 主题 XML
+themes/                 生成产物：23 个可直接导入的 Oxygen 主题 XML
 tools/
   palettes/             各主题官方调色板（15 个语义角色 × N 个变体）
   mappings/             Oxygen 主题键 → 语义角色 的映射（跨主题复用）
@@ -74,7 +82,7 @@ pwsh tools/validate-theme.ps1 -Paths (Get-ChildItem themes\*.xml | ForEach-Objec
 Oxygen 自带的 DITA 框架把 Author 页面硬编码为白色（`frameworks/dita/css/core/-page.css`），
 主题键无法覆盖，导致亮色主题下出现突兀的白纸。
 
-本仓库通过一层 CSS 让页面背景透明、继承当前主题的编辑器背景色，对全部 12 个主题自动生效：
+本仓库通过一层 CSS 让页面背景透明、继承当前主题的编辑器背景色，对全部 23 个主题自动生效：
 
 1. 复制 `author-css/oxygen-theme-paper-auto.css` 到
    `frameworks/dita/oxygen-theme-paper-auto.css`

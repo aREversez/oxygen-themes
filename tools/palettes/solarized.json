@@ -1,0 +1,49 @@
+{
+  "name": "Solarized",
+  "prefix": "solarized",
+  "source": "https://github.com/altercation/solarized (vim-colors-solarized/colors/solarized.vim)",
+  "variants": {
+    "main": {
+      "label": "Solarized Dark",
+      "dark": true,
+      "roles": {
+        "base": "#002B36",
+        "surface": "#073642",
+        "overlay": "#04303C",
+        "muted": "#586E75",
+        "subtle": "#839496",
+        "text": "#93A1A1",
+        "love": "#DC322F",
+        "gold": "#2AA198",
+        "rose": "#268BD2",
+        "pine": "#859900",
+        "foam": "#B58900",
+        "iris": "#CB4B16",
+        "highlightLow": "#022E3A",
+        "highlightMed": "#073642",
+        "highlightHigh": "#30525C"
+      }
+    },
+    "light": {
+      "label": "Solarized Light",
+      "dark": false,
+      "roles": {
+        "base": "#FDF6E3",
+        "surface": "#EEE8D5",
+        "overlay": "#F6EFDC",
+        "muted": "#93A1A1",
+        "subtle": "#657B83",
+        "text": "#586E75",
+        "love": "#DC322F",
+        "gold": "#2AA198",
+        "rose": "#268BD2",
+        "pine": "#859900",
+        "foam": "#B58900",
+        "iris": "#CB4B16",
+        "highlightLow": "#F8F2DF",
+        "highlightMed": "#EEE8D5",
+        "highlightHigh": "#A3ABA5"
+      }
+    }
+  }
+}

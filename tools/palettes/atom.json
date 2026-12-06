@@ -1,0 +1,28 @@
+{
+  "name": "Atom One Dark",
+  "prefix": "atom-one-dark",
+  "source": "https://github.com/atom/one-dark-syntax + akamud.vscode-theme-onedark (OneDark.json)",
+  "variants": {
+    "main": {
+      "label": "Atom One Dark",
+      "dark": true,
+      "roles": {
+        "base": "#282C34",
+        "surface": "#21252B",
+        "overlay": "#181A1F",
+        "muted": "#5C6370",
+        "subtle": "#636D83",
+        "text": "#ABB2BF",
+        "love": "#E06C75",
+        "gold": "#98C379",
+        "rose": "#61AFEF",
+        "pine": "#C678DD",
+        "foam": "#56B6C2",
+        "iris": "#D19A66",
+        "highlightLow": "#2D323C",
+        "highlightMed": "#3E4451",
+        "highlightHigh": "#4B5263"
+      }
+    }
+  }
+}

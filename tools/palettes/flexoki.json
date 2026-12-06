@@ -1,0 +1,49 @@
+{
+  "name": "Flexoki",
+  "prefix": "flexoki",
+  "source": "https://github.com/kepano/flexoki (README standard palette)",
+  "variants": {
+    "main": {
+      "label": "Flexoki Dark",
+      "dark": true,
+      "roles": {
+        "base": "#100F0F",
+        "surface": "#1C1B1A",
+        "overlay": "#282726",
+        "muted": "#878580",
+        "subtle": "#B7B5AC",
+        "text": "#CECDC3",
+        "love": "#D14D41",
+        "gold": "#879A39",
+        "rose": "#CE5D97",
+        "pine": "#4385BE",
+        "foam": "#3AA99F",
+        "iris": "#DA702C",
+        "highlightLow": "#343331",
+        "highlightMed": "#403E3C",
+        "highlightHigh": "#575653"
+      }
+    },
+    "light": {
+      "label": "Flexoki Light",
+      "dark": false,
+      "roles": {
+        "base": "#FFFCF0",
+        "surface": "#F2F0E5",
+        "overlay": "#E6E4D9",
+        "muted": "#9F9D96",
+        "subtle": "#6F6E69",
+        "text": "#100F0F",
+        "love": "#AF3029",
+        "gold": "#66800B",
+        "rose": "#A02F6F",
+        "pine": "#205EA6",
+        "foam": "#24837B",
+        "iris": "#BC5215",
+        "highlightLow": "#DAD8CE",
+        "highlightMed": "#CECDC3",
+        "highlightHigh": "#B7B5AC"
+      }
+    }
+  }
+}
