@@ -1,0 +1,91 @@
+{
+  "name": "Catppuccin",
+  "prefix": "catppuccin",
+  "source": "https://github.com/catppuccin/palette (official palette.json)",
+  "variants": {
+    "mocha": {
+      "label": "Catppuccin Mocha",
+      "dark": true,
+      "roles": {
+        "base": "#1e1e2e",
+        "surface": "#313244",
+        "overlay": "#45475a",
+        "muted": "#6c7086",
+        "subtle": "#a6adc8",
+        "text": "#cdd6f4",
+        "love": "#f38ba8",
+        "gold": "#f9e2af",
+        "rose": "#fab387",
+        "pine": "#cba6f7",
+        "foam": "#89dceb",
+        "iris": "#b4befe",
+        "highlightLow": "#313244",
+        "highlightMed": "#585b70",
+        "highlightHigh": "#6c7086"
+      }
+    },
+    "macchiato": {
+      "label": "Catppuccin Macchiato",
+      "dark": true,
+      "roles": {
+        "base": "#24273a",
+        "surface": "#363a4f",
+        "overlay": "#494d64",
+        "muted": "#6e738d",
+        "subtle": "#a5adcb",
+        "text": "#cad3f5",
+        "love": "#ed8796",
+        "gold": "#eed49f",
+        "rose": "#f5a97f",
+        "pine": "#c6a0f6",
+        "foam": "#91d7e3",
+        "iris": "#b7bdf8",
+        "highlightLow": "#363a4f",
+        "highlightMed": "#5b6078",
+        "highlightHigh": "#6e738d"
+      }
+    },
+    "frappe": {
+      "label": "Catppuccin Frappé",
+      "dark": true,
+      "roles": {
+        "base": "#303446",
+        "surface": "#414559",
+        "overlay": "#51576d",
+        "muted": "#737994",
+        "subtle": "#a5adce",
+        "text": "#c6d0f5",
+        "love": "#e78284",
+        "gold": "#e5c890",
+        "rose": "#ef9f76",
+        "pine": "#ca9ee6",
+        "foam": "#99d1db",
+        "iris": "#babbf1",
+        "highlightLow": "#414559",
+        "highlightMed": "#626880",
+        "highlightHigh": "#737994"
+      }
+    },
+    "latte": {
+      "label": "Catppuccin Latte",
+      "dark": false,
+      "roles": {
+        "base": "#eff1f5",
+        "surface": "#ccd0da",
+        "overlay": "#bcc0cc",
+        "muted": "#9ca0b0",
+        "subtle": "#6c6f85",
+        "text": "#4c4f69",
+        "love": "#d20f39",
+        "gold": "#df8e1d",
+        "rose": "#fe640b",
+        "pine": "#8839ef",
+        "foam": "#04a5e5",
+        "iris": "#7287fd",
+        "highlightLow": "#ccd0da",
+        "highlightMed": "#acb0be",
+        "highlightHigh": "#9ca0b0"
+      }
+    }
+  }
+}

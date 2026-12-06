@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Author 模式纸张（页面）颜色层 - 正式版（4 个 alternate 层）。
+
+  用法（方案 A，一次性手动步骤）：在 Oxygen 中把本目录加进 Project 视图，
+  右键本文件 -> "Compile Framework Extension script" -> 重启 Oxygen。
+  之后 DITA 文档的 Styles 下拉出现 "Paper: ..." 可选层，选择会持久化。
+  注意：.exf 不编译不会被自动加载（详见 docs/porting-guide.md 纸张章节）。
+-->
+<script
+  base="DITA"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns="http://www.oxygenxml.com/ns/framework/extend"
+  xsi:schemaLocation="http://www.oxygenxml.com/ns/framework/extend http://www.oxygenxml.com/ns/framework/extend/frameworkExtensionScript.xsd">
+
+  <name>Oxygen Theme Paper</name>
+  <description>Author mode paper (page) colors matching light color themes. Adds four alternate CSS layers selectable from the Styles drop-down.</description>
+  <priority>Normal</priority>
+
+  <author>
+    <css>
+      <addCss path="${frameworkDir}/rose-pine-dawn.css" alternate="true" title="Paper: Rosé Pine Dawn"/>
+      <addCss path="${frameworkDir}/catppuccin-latte.css" alternate="true" title="Paper: Catppuccin Latte"/>
+      <addCss path="${frameworkDir}/everforest-light.css" alternate="true" title="Paper: Everforest Light"/>
+      <addCss path="${frameworkDir}/gruvbox-light.css" alternate="true" title="Paper: Gruvbox Light"/>
+    </css>
+  </author>
+
+</script>

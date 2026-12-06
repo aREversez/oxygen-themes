@@ -1,0 +1,49 @@
+{
+  "name": "Everforest",
+  "prefix": "everforest",
+  "source": "https://github.com/sainnhe/everforest (official palette.md, medium contrast)",
+  "variants": {
+    "main": {
+      "label": "Everforest Dark",
+      "dark": true,
+      "roles": {
+        "base": "#2d353b",
+        "surface": "#343f44",
+        "overlay": "#3d484d",
+        "muted": "#7a8478",
+        "subtle": "#859289",
+        "text": "#d3c6aa",
+        "love": "#e67e80",
+        "gold": "#dbbc7f",
+        "rose": "#a7c080",
+        "pine": "#e67e80",
+        "foam": "#e69875",
+        "iris": "#d699b6",
+        "highlightLow": "#232a2e",
+        "highlightMed": "#543a48",
+        "highlightHigh": "#475258"
+      }
+    },
+    "light": {
+      "label": "Everforest Light",
+      "dark": false,
+      "roles": {
+        "base": "#fdf6e3",
+        "surface": "#f4f0d9",
+        "overlay": "#efebd4",
+        "muted": "#a6b0a0",
+        "subtle": "#939f91",
+        "text": "#5c6a72",
+        "love": "#f85552",
+        "gold": "#dfa000",
+        "rose": "#8da101",
+        "pine": "#f85552",
+        "foam": "#f57d26",
+        "iris": "#df69ba",
+        "highlightLow": "#efebd4",
+        "highlightMed": "#eaedc8",
+        "highlightHigh": "#e6e2cc"
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+/*
+ * Oxygen Theme Paper - automatic Author page background fix.
+ *
+ * The built-in DITA CSS (frameworks/dita/css/core/-page.css) hard-codes
+ *   oxy|document { background-color: #fbfbfb }
+ *   :root        { background-color: white   }
+ * inside "@media oxygen and (min-width:25cm)", so light color themes always
+ * show a stark white "page" that does not match the theme.
+ *
+ * This layer (loaded last) makes both transparent, so the page and its
+ * surrounding canvas use the theme's own editor background color.
+ * Works for every light and dark theme without any manual Styles selection.
+ */
+@namespace oxy "http://www.oxygenxml.com/extensions/author";
+
+@media oxygen and (min-width:25cm) {
+    oxy|document {
+        background-color: transparent;
+    }
+
+    :root {
+        background-color: transparent;
+    }
+}

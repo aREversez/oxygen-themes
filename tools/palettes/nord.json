@@ -1,0 +1,28 @@
+{
+  "name": "Nord",
+  "prefix": "nord",
+  "source": "https://github.com/nordtheme/nord (official src/nord.css)",
+  "variants": {
+    "main": {
+      "label": "Nord",
+      "dark": true,
+      "roles": {
+        "base": "#2e3440",
+        "surface": "#3b4252",
+        "overlay": "#434c5e",
+        "muted": "#4c566a",
+        "subtle": "#d8dee9",
+        "text": "#d8dee9",
+        "love": "#bf616a",
+        "gold": "#ebcb8b",
+        "rose": "#88c0d0",
+        "pine": "#81a1c1",
+        "foam": "#8fbcbb",
+        "iris": "#b48ead",
+        "highlightLow": "#3b4252",
+        "highlightMed": "#434c5e",
+        "highlightHigh": "#4c566a"
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "name": "Gruvbox",
+  "prefix": "gruvbox",
+  "source": "https://github.com/morhetz/gruvbox (official colors/gruvbox.vim, medium contrast)",
+  "variants": {
+    "main": {
+      "label": "Gruvbox Dark",
+      "dark": true,
+      "roles": {
+        "base": "#282828",
+        "surface": "#3c3836",
+        "overlay": "#504945",
+        "muted": "#928374",
+        "subtle": "#a89984",
+        "text": "#ebdbb2",
+        "love": "#cc241d",
+        "gold": "#d79921",
+        "rose": "#d65d0e",
+        "pine": "#458588",
+        "foam": "#689d6a",
+        "iris": "#b16286",
+        "highlightLow": "#3c3836",
+        "highlightMed": "#504945",
+        "highlightHigh": "#665c54"
+      }
+    },
+    "light": {
+      "label": "Gruvbox Light",
+      "dark": false,
+      "roles": {
+        "base": "#fbf1c7",
+        "surface": "#ebdbb2",
+        "overlay": "#d5c4a1",
+        "muted": "#928374",
+        "subtle": "#7c6f64",
+        "text": "#3c3836",
+        "love": "#cc241d",
+        "gold": "#d79921",
+        "rose": "#d65d0e",
+        "pine": "#458588",
+        "foam": "#689d6a",
+        "iris": "#b16286",
+        "highlightLow": "#ebdbb2",
+        "highlightMed": "#d5c4a1",
+        "highlightHigh": "#bdae93"
+      }
+    }
+  }
+}
