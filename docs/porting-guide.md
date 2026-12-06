@@ -166,7 +166,8 @@ pwsh tools/validate-theme.ps1 -Paths @('themes\rose-pine.xml', ...)
 **方法 A（标准）：** Preferences → Appearance → Theme management → Import... →
 选择生成的 XML → Apply/OK → 按提示重启 Oxygen。导入的主题会复制到
 `%APPDATA%\com.oxygenxml\themes\`，`lookAndFeel.theme` 写入
-`%APPDATA%\com.oxygenxml\oxyAuthorOptionsSa27.1.xml`。
+`%APPDATA%\com.oxygenxml\` 下的作者选项文件（文件名随 Oxygen 版本而异，
+形如 `oxyAuthorOptions<版本标识>.xml`）。
 
 **方法 B（批量部署捷径）：** 直接将生成的 XML 复制到
 `%APPDATA%\com.oxygenxml\themes\`，并把选项文件中的
@@ -196,11 +197,12 @@ dawn → 米色 ✓（light UI）；nord → (46,52,64)=#2e3440 ✓（编辑器�
   可避免自动化包装器在命令结束后回收子进程）。`Start-Process` 在受控 shell 中启动的实例
   可能被环境在 1~5 分钟后回收，属环境问题而非主题问题（rose-pine 官方主题同样受影响）。
 - **进程观察陷阱**：Oxygen 启动初期存在 launcher→主进程的 PID 交接，`Get-Process -Id`
-  可能短暂返回"进程不存在"的假象；用 `Get-Process -Name oxygen27.1` 看全量，或以窗口标题为准。
+  可能短暂返回"进程不存在"的假象；用 `Get-Process` 按进程名通配（形如 `oxygen*`）看全量，
+  或以窗口标题为准。
 - **窗口截图采样用 PrintWindow 而非 CopyFromScreen**：被其他窗口遮挡时后者采到的是遮挡层
   的像素（曾导致一次"全暗"的误判）。`PrintWindow(hwnd, hdc, 2)`（PW_RENDERFULLCONTENT）
   不需要前台焦点、不干扰用户，对 Swing/DirectComposition 窗口有效。
-- **Windows launcher 不支持 `-log` 参数**：`oxygen27.1.exe -log x.txt` 会把 `-log` 当作
+- **Windows launcher 不支持 `-log` 参数**：`oxygen<版本>.exe -log x.txt` 会把 `-log` 当作
   待打开的文件名弹 "Cannot open the specified file" 错误框。
 - **关闭非前台 Swing 对话框**：SetForegroundWindow 常被系统前台锁拒绝（键盘 SendKeys 会
   误发到当前前台应用，**不要用**）；对对话框句柄 `PostMessage(hwnd, WM_CLOSE)` 无需焦点
