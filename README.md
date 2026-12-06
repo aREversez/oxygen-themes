@@ -102,3 +102,15 @@ Oxygen 自带的 DITA 框架把 Author 页面硬编码为白色（`frameworks/di
 - Oxygen 导出的参考文件中色值可能存在空格变体（如 `0,0, 255`），解析时按数字容错。
 - `style.*` 键是字体样式位标志，不是颜色。
 - 侧边栏/对话框使用 `surface`、编辑区使用 `base`，保留层次对比（v1.1 起的映射约定）。
+
+## Windows 深色标题栏
+
+Oxygen 主题管不到 Windows 原生标题栏（Java 应用不声明 `DWMWA_USE_IMMERSIVE_DARK_MODE`，
+即使系统深色模式也是白条）。`tools/windows-dark-titlebar/` 提供一个小工具，
+通过计划任务登录自启、每 3 秒对 Oxygen 全部窗口强制系统深色标题栏：
+
+```powershell
+pwsh tools\windows-dark-titlebar\register-task.ps1   # 注册并启动
+```
+
+详见 [tools/windows-dark-titlebar/README.md](tools/windows-dark-titlebar/README.md)。
