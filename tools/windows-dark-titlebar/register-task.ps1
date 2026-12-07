@@ -6,14 +6,17 @@
 
         pwsh -File register-task.ps1
 
+    The task action is wrapped in "conhost.exe --headless" so the console
+    host creates a HIDDEN window - no terminal pops up at logon (pwsh
+    alone would visibly open a Windows Terminal window every boot).
+
     To remove:  Unregister-ScheduledTask -TaskName OxygenDarkTitlebar -Confirm:$false
 #>
 
 $scriptPath = Join-Path $PSScriptRoot 'oxygen-dark-titlebar.ps1'
-$pwsh = (Get-Command pwsh).Source
 
-$action   = New-ScheduledTaskAction -Execute $pwsh `
-            -Argument "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$scriptPath`""
+$action   = New-ScheduledTaskAction -Execute "$env:SystemRoot\System32\conhost.exe" `
+            -Argument "--headless pwsh -NoProfile -ExecutionPolicy Bypass -File `"$scriptPath`""
 $trigger  = New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME
 $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
             -StartWhenAvailable -ExecutionTimeLimit ([TimeSpan]::Zero) -MultipleInstances IgnoreNew

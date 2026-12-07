@@ -13,8 +13,11 @@ Oxygen 的主题 XML 只作用于 Swing 界面内部；Windows 原生标题栏�
 | 文件 | 作用 |
 |---|---|
 | `oxygen-dark-titlebar.ps1` | 监视循环：每 3 秒枚举 oxygen* 进程的带标题顶层窗口并重设深色属性（幂等，可抗 DWM/主题重置） |
-| `register-task.ps1` | 注册隐藏计划任务 `OxygenDarkTitlebar`（登录自启）并立即启动 |
+| `register-task.ps1` | 注册隐藏计划任务 `OxygenDarkTitlebar`（登录自启）并立即启动。任务动作经 `conhost.exe --headless` 承载，**登录时不会弹出任何终端窗口** |
 | `sample-titlebar.ps1` | 验证工具：PrintWindow 采样主窗口标题栏平均 RGB（深色 ≈ 32,32,32，浅色 ≈ 243,243,243） |
+
+> 注：曾评估过编译为无控制台 exe 的方案，因不便开源而放弃；`conhost --headless`
+> 包装的纯脚本方案达到同样的"无窗口"效果，且全部逻辑开源可审计。
 
 ## 安装
 
