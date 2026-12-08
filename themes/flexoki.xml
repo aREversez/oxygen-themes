@@ -11,7 +11,7 @@
 		</entry>
 		<entry>
 			<String>author.caret.proximity.highlight.color</String>
-			<String>250,228,228</String>
+			<String>255,253,253</String>
 		</entry>
 		<entry>
 			<String>author.foreground-color</String>

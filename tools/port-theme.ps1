@@ -70,18 +70,32 @@ function Convert-ColorString {
     return ("{0},{1},{2}" -f $rgb.R, $rgb.G, $rgb.B)
 }
 
-function Convert-ToXorShade {
-    # Oxygen XOR-paints this highlight: shown = stored ^ background ^ 255 (per channel).
-    # Pick the shade to show (background nudged toward $Toward by $Amount), then
-    # return the value to store so that Oxygen displays exactly that shade.
-    param([string]$Background, [string]$Toward, [double]$Amount)
+function Convert-ToXorStep {
+    # Oxygen XOR-paints this highlight: shown = pixel ^ (stored ^ 255), per channel.
+    # Only the low 3 bits may flip, so the shown color stays within 7 levels of
+    # whatever is underneath, including elements with their own background.
+    # Per channel, pick the flip that moves $Background closest to $Step levels.
+    # If the low bits fit the opposite direction better (green weighs most, as in
+    # perceived lightness), the whole color goes that way instead.
+    param([string]$Background, [int]$Step)
     $bg = Convert-HexToRgb $Background
-    $to = Convert-HexToRgb $Toward
-    $stored = foreach ($c in 'R', 'G', 'B') {
-        $shown = [int][Math]::Floor($bg[$c] + ($to[$c] - $bg[$c]) * $Amount + 0.5)
-        $shown -bxor $bg[$c] -bxor 255
+    $weight = @{ R = 2; G = 7; B = 1 }
+    $bestScore = [int]::MaxValue
+    foreach ($target in $Step, (-$Step)) {
+        $score = 0
+        $stored = foreach ($c in 'R', 'G', 'B') {
+            $best = 0
+            $bestMiss = [Math]::Abs($target)
+            foreach ($mask in 1..7) {
+                $miss = [Math]::Abs(($bg[$c] -bxor $mask) - $bg[$c] - $target)
+                if ($miss -lt $bestMiss) { $best = $mask; $bestMiss = $miss }
+            }
+            $score += $weight[$c] * $bestMiss
+            255 - $best
+        }
+        if ($score -lt $bestScore) { $bestScore = $score; $result = $stored -join ',' }
     }
-    return $stored -join ','
+    return $result
 }
 
 function Resolve-Role {
@@ -220,9 +234,9 @@ foreach ($variantName in $Variants) {
         # ---- explicit key mapping -------------------------------------------------------
         if ($val.Name -eq 'String' -and $map['keys'].ContainsKey($key)) {
             $m = $map.keys[$key]
-            $colorStr = if ($m -isnot [string] -and $m.xorShade) {
-                $amount = if ($isDark) { $m.xorShade.dark } else { $m.xorShade.light }
-                Convert-ToXorShade $roles.base (Resolve-Role $m $roles).Hex $amount
+            $colorStr = if ($m -isnot [string] -and $m.xorStep) {
+                $step = if ($isDark) { $m.xorStep.dark } else { $m.xorStep.light }
+                Convert-ToXorStep $roles.base $step
             } else {
                 Convert-ColorString $val.InnerText (Resolve-Role $m $roles)
             }
