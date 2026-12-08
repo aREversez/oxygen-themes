@@ -276,6 +276,26 @@ Obsidian gruvbox、Obsidian Nord，均为只读参考）核对四个移植主题
   与 `oxygen-theme-paper.exf` 为"Styles 下拉手选"的备选方案，未被采用（需手动编译 exf），
   保留作参考。
 
+## Author 当前元素高亮色（XOR 绘制）
+
+Cursor Navigation 的 "Highlight elements near cursor"（键
+`author.caret.proximity.highlight.color`）**不是按原值显示的**。按现象推断，Oxygen 以
+XOR 方式绘制（官方文档未说明）：
+
+```
+显示色 = 键值 XOR 页面背景色 XOR 255   （逐通道）
+```
+
+白底时显示色等于键值（默认 `247,250,252` → `#F7FAFC`）；暗底上写入暗色反而显示为亮色，
+导致浅色文字不可读。因此该键不能直接映射调色板角色，而是由生成器反算：
+
+1. 目标显示色 = `base` 向 `text` 偏移（暗色 6%，亮色 3%，见映射中的 `xorShade`）
+2. 写入值 = 目标显示色 XOR `base` XOR 255
+
+所以 XML 中该键的值看起来与主题无关（暗色主题下常接近白色）属正常现象，不要手改。
+前提是 Author 页面背景等于 `base`（亮色主题需部署上文的纸张 CSS），否则显示色会偏离。
+文本模式的 `editor.line-highlight-color` 不受影响。
+
 ## 移植新主题的最小工作量
 
 1. 新建 `tools/palettes/<theme>.json`（15 角色 × N 变体）

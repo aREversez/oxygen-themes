@@ -3,7 +3,7 @@
   "keys": {
     "annotation.highlight.color": "highlightMed",
     "author.background-color": "base",
-    "author.caret.proximity.highlight.color": "highlightLow",
+    "author.caret.proximity.highlight.color": { "role": "text", "xorShade": { "dark": 0.06, "light": 0.03 } },
     "author.foreground-color": "text",
     "cc.doc.window.background": "surface",
     "cc.doc.window.foreground": "subtle",

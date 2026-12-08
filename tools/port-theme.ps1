@@ -70,6 +70,20 @@ function Convert-ColorString {
     return ("{0},{1},{2}" -f $rgb.R, $rgb.G, $rgb.B)
 }
 
+function Convert-ToXorShade {
+    # Oxygen XOR-paints this highlight: shown = stored ^ background ^ 255 (per channel).
+    # Pick the shade to show (background nudged toward $Toward by $Amount), then
+    # return the value to store so that Oxygen displays exactly that shade.
+    param([string]$Background, [string]$Toward, [double]$Amount)
+    $bg = Convert-HexToRgb $Background
+    $to = Convert-HexToRgb $Toward
+    $stored = foreach ($c in 'R', 'G', 'B') {
+        $shown = [int][Math]::Floor($bg[$c] + ($to[$c] - $bg[$c]) * $Amount + 0.5)
+        $shown -bxor $bg[$c] -bxor 255
+    }
+    return $stored -join ','
+}
+
 function Resolve-Role {
     # normalize a mapping entry (plain string role OR object {role, alpha}) into @{Hex, Alpha}
     param($MappingEntry, [hashtable]$Roles)
@@ -205,7 +219,13 @@ foreach ($variantName in $Variants) {
 
         # ---- explicit key mapping -------------------------------------------------------
         if ($val.Name -eq 'String' -and $map['keys'].ContainsKey($key)) {
-            $colorStr = Convert-ColorString $val.InnerText (Resolve-Role $map.keys[$key] $roles)
+            $m = $map.keys[$key]
+            $colorStr = if ($m -isnot [string] -and $m.xorShade) {
+                $amount = if ($isDark) { $m.xorShade.dark } else { $m.xorShade.light }
+                Convert-ToXorShade $roles.base (Resolve-Role $m $roles).Hex $amount
+            } else {
+                Convert-ColorString $val.InnerText (Resolve-Role $m $roles)
+            }
             [void]$sb.AppendLine("`t`t<entry>")
             [void]$sb.AppendLine("`t`t`t<String>$key</String>")
             [void]$sb.AppendLine("`t`t`t<String>$colorStr</String>")
