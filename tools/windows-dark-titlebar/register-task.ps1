@@ -24,8 +24,8 @@ $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoi
 
 Register-ScheduledTask -TaskName 'OxygenDarkTitlebar' -Action $action -Trigger $trigger `
     -Settings $settings -Description 'Force dark native title bars on Oxygen XML Editor windows' `
-    -Force | Out-Null
+    -Force -ErrorAction Stop | Out-Null
 
 "registered task 'OxygenDarkTitlebar' (runs hidden at logon)"
-Start-ScheduledTask -TaskName 'OxygenDarkTitlebar'
+Start-ScheduledTask -TaskName 'OxygenDarkTitlebar' -ErrorAction Stop
 "started; check with:  Get-ScheduledTask OxygenDarkTitlebar"
