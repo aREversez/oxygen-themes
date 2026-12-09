@@ -17,7 +17,8 @@ $scriptPath = Join-Path $PSScriptRoot 'oxygen-dark-titlebar.ps1'
 
 $action   = New-ScheduledTaskAction -Execute "$env:SystemRoot\System32\conhost.exe" `
             -Argument "--headless pwsh -NoProfile -ExecutionPolicy Bypass -File `"$scriptPath`""
-$trigger  = New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME
+# domain-qualified: a bare user name of an AD account may not resolve to a SID
+$trigger  = New-ScheduledTaskTrigger -AtLogOn -User "$env:USERDOMAIN\$env:USERNAME"
 $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
             -StartWhenAvailable -ExecutionTimeLimit ([TimeSpan]::Zero) -MultipleInstances IgnoreNew
 
